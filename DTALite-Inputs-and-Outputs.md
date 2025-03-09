@@ -1,9 +1,15 @@
-# Network Inputs and Outputs
-Inputs: `node.csv`, `link.csv`, `demand.csv`, `settings.csv` 
+# Overview
+Inputs: 
+- Network files: `node.csv`, `link.csv`.
+- Demand file(s): `demand.csv`.
+- Configuration files: `mode_type.csv`(only needed when you have multiple OD demand files), `settings.csv`. 
 
-Outputs: `link_performance.csv`, `od_performance.csv`
+Outputs: 
+- Link performance: `link_performance.csv`.
+- Route performance (optional): `route_performance.csv`.
+- OD performance: `od_performance.csv`.
 
-
+# Network files
 ## node.csv
 Node Numbering and Sequencing based on two parts: zone and physical nodes
 
@@ -14,7 +20,6 @@ Node Numbering and Sequencing based on two parts: zone and physical nodes
 - **Physical nodes** (activity nodes) are listed **sequentially** following centroid nodes in `node.csv` and those physical nodes including activity nodes should not have `zone_id` associated. 
 - Ensure nodes are sorted by `node_id`.
 
-### `node.csv` Layout
 | node_id | zone_id | x_coord | y_coord | node_type  |
 |---------|---------|---------|---------|------------|
 | 1       | 1       | 100.0   | 200.0   | centroid   |
@@ -30,7 +35,6 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 - If either `from_node_id` and `to_node_id` corresponds to a `zone_id`, the link is classified as a connector.
 - Ensure links are sorted first by `from_node_id` and then by `to_node_id`.
 
-### `link.csv` Layout
 | link_id | from_node_id | to_node_id | length | capacity | free_speed | link_type |
 |---------|--------------|------------|--------|----------|------------|-----------|
 | 1       | 1            | 100        | 0.5    | 1000     | 60        | connector |
@@ -39,9 +43,9 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 | ...     | ...          | ...        | ...    | ...      | ...       | ...       |
 
 
+# Demand file(s)
 ## demand.csv
 
-### `demand.csv` Layout
 | o_zone_id | d_zone_id | volume |
 |-----------|-----------|--------|
 | 1         | 2         | 150    |
@@ -50,9 +54,10 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 | ...       | ...       | ...    |
 
 
-## Configuration files
+# Configuration files
 
-### Note: `mode_type.csv` is only needed when you have multiple OD demand files
+## mode_type.csv 
+This file is only needed when you have multiple OD demand files
 
 | mode_type | name   | vot | pce | occ | demand_file    |
 |-----------|--------|-----|-----|-----|----------------|
@@ -71,7 +76,7 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 
 
 
-### `settings.csv`
+## settings.csv
 | metric_system | number_of_iterations | number_of_processors | demand_period_starting_hours | demand_period_ending_hours | base_demand_mode | route_output | log_file | odme_mode | odme_vmt |
 |--------------|----------------------|----------------------|-----------------------------|----------------------------|------------------|-------------|----------|-----------|----------|
 | 1            | 10                   | 8                    | 14                          | 18                         | 0                | 1           | 0        | 0         | 0        |
@@ -98,6 +103,7 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 `odme_vmt`: A flag (1 for enabled, 0 for disabled) indicating if ODME is used specifically for Vehicle Miles Traveled (VMT) calculations.
 
 
+# Link performance
 
 ## link_performance.csv
 | link_id | from_node_id | to_node_id | volume  | ref_volume | base_volume | obs_volume | capacity | D       | doc    | fttt   | travel_time | VDF_alpha | VDF_beta | VDF_plf | speed_mph | speed_kmph | VMT    | VHT    | PMT    | PHT    | VHT_QVDF | PHT_QVDF | mod_vol_auto | P      | t0     | t2     | t3     | vt2_mph | vt2_kmph | mu    | Q_gamma  | free_speed_mph | cutoff_speed_mph | free_speed_kmph | congestion_ref_speed_mph | avg_queue_speed_mph | avg_QVDF_period_speed_mph | congestion_ref_speed_kmph | avg_queue_speed_kmph | avg_QVDF_period_speed_kmph | avg_QVDF_period_travel_time | Severe_Congestion_P | spd_mph_14:00 | spd_mph_14:05 | spd_mph_14:10 | spd_mph_14:15 |
@@ -172,7 +178,7 @@ Links Numbering and Sequencing based on two parts: connector and physical links
 
 
 
-
+# OD performance
 
 ## od_performance.csv
 | mode  | o_zone_id | d_zone_id | o_x_coord | o_y_coord | d_x_coord | d_y_coord | total_distance_mile | total_distance_km | total_free_flow_travel_time | total_congestion_travel_time | volume |
