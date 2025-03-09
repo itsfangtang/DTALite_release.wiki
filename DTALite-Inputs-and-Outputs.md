@@ -114,7 +114,7 @@ This file is only needed when you have multiple OD demand files
 | 4       | 3           | 2          | 7000.0  | 0.0        | 0.0         | -1.0       | 4000.0   | 1750.0  | 0.4375 | 0.0100 | 0.0101      | 0.1500    | 4.0000   | 1.0000  | 6.2150    | 10.0       | 43.5053| 1.1731 | 43.5053| 1.1731 | 1.2427   | 1.2427   | 7000.0       | 0.4375 | 15.7813| 16.0   | 16.2188| 27.6824 | 44.5410 | 4000.0| 261.1788| 37.2902        | 27.9677          | 59.9999        | 33.2116                  | 33.0301             | 35.0080                  | 53.4375                  | 53.1454             | 56.3279                  | 0.0107                   | 0.0                  | 37.290        | 37.099        | 36.909        | 36.718        |
 
 
-*Basic Link Information*
+***Basic Link Information***
 
 `link_id`: Unique identifier for each road link.
 
@@ -125,7 +125,7 @@ This file is only needed when you have multiple OD demand files
 `capacity`: Maximum number of vehicles the link can accommodate.
 
 
-*Traffic Volume and Performance*
+***Traffic Volume and Performance***
 
 `volume`: Observed vehicle flow on the link.
 
@@ -139,7 +139,7 @@ This file is only needed when you have multiple OD demand files
 
 `doc`: Degree of congestion (ratio of demand to capacity).
 
-*Travel Time and Speed Metrics*
+***Travel Time and Speed Metrics***
 
 `fttt`: Free-flow travel time (without congestion).
 
@@ -149,12 +149,12 @@ This file is only needed when you have multiple OD demand files
 
 `free_speed_mph`/`free_speed_kmph`: Speed under uncongested conditions.
 
-*Volume Delay Function Parameters*
+***Volume Delay Function Parameters***
 
 `VDF_alpha`, `VDF_beta`, `VDF_plf`: Parameters for the volume delay function, affecting congestion calculations.
 
 
-*Congestion and Delay Indicators*
+***Congestion and Delay Indicators***
 
 `congestion_ref_speed_mph`, `congestion_ref_speed_kmph`: Reference speed under congestion.
 
@@ -172,7 +172,8 @@ This file is only needed when you have multiple OD demand files
 
 `spd_mph_14:10`: Speed at 14:10.
 
-*Performance Metrics*
+***Performance Metrics***
+
 `VMT` (Vehicle Miles Traveled): Total distance traveled by vehicles.
 
 `VHT` (Vehicle Hours Traveled): Total time vehicles spend on the road.
